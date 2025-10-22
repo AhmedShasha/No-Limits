@@ -1,0 +1,16 @@
+#deploy steps
+# go to terminal and run migrations => php artisan migrate:fresh --seed
+# go to terminal and run storage link => php artisan storage:link
+# run queue worker to default queue and backup queue
+
+
+prepare env first
+clear cache views routes config
+select the end date of host and domain
+configure the settings and emails
+run migration
+run queue
+run storage link
+testing
+##cron job
+/usr/local/bin/php /home/k5xz10oupqez/my-projects/nolimits-tec.com/artisan schedule:run

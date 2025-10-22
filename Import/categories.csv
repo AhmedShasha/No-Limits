@@ -1,0 +1,40 @@
+parent_id,id,name_ar,name_en
+,10,الهندسة الكهربائية ,Electrical Engineering
+,11,الاضاءة,Lighting
+,12,الامن والحساس,Security and sensor
+,13,الاجهزة المنزلية الصغيرة,Small home appliances
+,14,التدريب والصحة,Training and health
+,15,الكاميرا والقفل ,Camera and lock
+,16,الطاقة,Energy
+,17,الصناعة,Industry
+10,201,فيشة,Plug
+10,202,مشترك,Multi Plug
+10,203,مفتاح اضاءة,Light Switch
+10,204,مفتاح ستارة,Curtain Switch
+10,205,مفتاح مروحة,Fan Switch
+10,206,مفتاح سيناريو,Scenario Switch
+10,207,جرس باب,Door Bell
+10,208,قاطع إنارة ,Lighting breaker
+10,209,آخر (هندسة كهربائية),Other (Electrical Engineering)
+11,210,مصدر ضوء,Light Source
+11,211,أضواء الشريط,Strip Lights
+11,212,إضاءة السقف,Ceiling lighting
+11,213,عمودإنارة,Lamppost
+12,214,حساس,Sensor
+12,215,انذار,Alarm
+13,216,هواء,Air
+13,217,منظف,Cleaner
+13,218,موتور,Motor
+13,219,الحيوانات الاليفة,Pets
+13,220,آخر(الاجهزة المنزلية الصغيرة),Other (small home appliances)
+14,221,رياضة,Sports
+14,222,نوم,Sleeping
+14,223,آخر(التدريب والصحة),Other (training and health)
+15,224,كاميرا,Camera
+15,225,قفل,Lock
+15,226,مينى لوك,Mini Lock
+15,227,اكسس كنترول,Access control
+15,228,انتركم,Intercom
+16,229,قاطع تيار,Circuit Breaker
+17,230,مراقب النبات ,Plant monitor
+17,231,تحكم صمام,Control Valve
