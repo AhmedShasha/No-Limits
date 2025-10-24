@@ -88,11 +88,7 @@ class ShopController extends Controller
         $products = Product::query()
             ->when(!empty($searchInCategories), fn($query) => $query->whereIn('category_id', $searchInCategories))
             ->where(['is_visible' => true, 'parent_id'  => null])
-            ->when($request->filled('q'), function ($query) use ($request){
-                $q = $request->query('q');
-                $query->where('name', 'like', "%$q%")
-                    ->orWhere('description', 'like', "%$q%");
-            })->where(function ($query) use ($request, $priceSort){
+            ->where(function ($query) use ($request, $priceSort){
                 $query->withWhereHas('prices', function($query) use($request, $priceSort){
                     $query
                         ->where('currency_id', active_currency()->id)
@@ -112,8 +108,16 @@ class ShopController extends Controller
                 'childs.prices',
                 'childs',
                 'media' => fn ($q) => $q->where('custom_properties', 'like', '%"status":true%'),
-                'childs.media' => fn ($q) => $q->where('custom_properties', 'like', '%"status":true%')
+                'childs.media' => fn ($q) => $q->where('custom_properties', 'like', '%"status":true%'),
+                'tags'
             ])
+            ->when($request->filled('q'), function ($query) use ($request) {
+                $q = $request->query('q');
+                $query->whereHas('tags', function ($tagQuery) use ($q) {
+                    $tagQuery->where('name->ar', 'like', "%$q%")
+                    ->orWhere('name->en', 'like', "%$q%");
+                });
+            })
             ->withAvg('reviews', 'rate')
             ->withCount('reviews')
             ->when($request->filled('sort') && isset($sort[Str::lower(request('sort'))]), fn($query) => $query->orderBy(...$sort[Str::lower(request('sort'))]), fn($query) => $query->latest())
@@ -467,8 +471,8 @@ class ShopController extends Controller
     {
         $items = session('cart', []);
 
-        if (empty($items))
-            return redirect()->route('shop')->with('error', __('frontend.please_add_products_to_cart_first'));
+        // if (empty($items))
+        //     return redirect()->route('shop')->with('error', __('frontend.please_add_products_to_cart_first'));
 
         $products = Product::query()
             ->with(['childs' => fn($q) => $q->whereIn('sku', array_column($items, 'child')), 'prices', 'childs.prices', 'def._attributes.option.attribute'])
@@ -681,7 +685,7 @@ class ShopController extends Controller
             ->where('is_active', true)
             ->where('expires_at', '>', now()->toDateTimeString())
             ->with('products', 'categories')
-            ->with('usages', fn($query) => $query->where('user_id', $request->user()->id))
+            ->with('usages', fn($query) => $query->where('user_id', $request->user()?->id) ?? '')
             ->withCount('usages')
             ->first();
 
